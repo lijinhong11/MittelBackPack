@@ -1,44 +1,20 @@
-import io.izzel.taboolib.gradle.BUKKIT
-import io.izzel.taboolib.gradle.UNIVERSAL
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
-
 plugins {
     java
-    id("io.izzel.taboolib") version "2.0.11"
-    kotlin("jvm") version "2.0.0"
-}
-
-taboolib {
-    env {
-        // 安装模块
-        install(UNIVERSAL, BUKKIT)
-    }
-    version { taboolib = "6.1.2-beta10" }
 }
 
 repositories {
     mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public")
 }
 
 dependencies {
-    compileOnly("ink.ptms.core:v12004:12004:mapped")
-    compileOnly("ink.ptms.core:v12004:12004:universal")
-    compileOnly(kotlin("stdlib"))
-    compileOnly(fileTree("libs"))
+    compileOnly("io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT")
+
+    compileOnly("io.github.lijinhong11:MDatabase:1.0.3")
 }
 
-tasks.withType<JavaCompile> {
+tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-}
-
-tasks.withType<KotlinCompile> {
-    kotlinOptions {
-        jvmTarget = "1.8"
-        freeCompilerArgs = listOf("-Xjvm-default=all")
-    }
-}
-
-configure<JavaPluginConvention> {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
 }
