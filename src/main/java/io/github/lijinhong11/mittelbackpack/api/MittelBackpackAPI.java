@@ -42,8 +42,8 @@ public class MittelBackpackAPI {
         return MittelBackPack.getInstance().getBackpackManager().hasBackpack(uuid);
     }
     
-    public static void registerBackpackItem(@NotNull String id, @NotNull ItemStack item) {
-        MittelBackPack.getInstance().getItemManager().registerBackpack(new ItemBackpack(id, item));
+    public static void registerBackpackItem(@NotNull ItemBackpack itemBackpack) {
+        MittelBackPack.getInstance().getItemManager().registerBackpack(itemBackpack);
     }
     
     @Nullable

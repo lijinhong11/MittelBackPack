@@ -1,7 +1,9 @@
 package io.github.lijinhong11.mittelbackpack.api.objects;
 
 import io.github.lijinhong11.mdatabase.serialization.annotations.Column;
+import io.github.lijinhong11.mdatabase.serialization.annotations.Converter;
 import io.github.lijinhong11.mdatabase.serialization.annotations.Table;
+import io.github.lijinhong11.mittelbackpack.managers.BackpackContentsConverter;
 
 import java.util.UUID;
 
@@ -10,6 +12,7 @@ public class Backpack {
     @Column
     private UUID uuid;
 
+    @Converter(BackpackContentsConverter.class)
     @Column
     private BackpackContents contents;
 

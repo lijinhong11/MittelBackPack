@@ -12,12 +12,8 @@ public class BackpackContentsConverter implements ObjectConverter<BackpackConten
     }
 
     @Override
-    public Object convertBack(Object o) {
-        if (o instanceof BackpackContents bc) {
+    public Object convertBack(BackpackContents backpackContents) {
 
-        }
-
-        return o;
     }
 
     @Override

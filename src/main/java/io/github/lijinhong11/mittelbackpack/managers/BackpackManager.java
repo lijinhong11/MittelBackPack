@@ -51,14 +51,15 @@ public class BackpackManager {
         }
     }
 
-    public @Nullable Backpack getBackpackByUUID(UUID uuid) {
+    public @Nullable Backpack getBackpackByUUID(@NotNull UUID uuid) {
         return backpacks.get(uuid);
     }
 
-    public @NotNull Backpack createBackpack(UUID uuid) {
+    public @NotNull Backpack createBackpack(@NotNull UUID uuid) {
         if (backpacks.containsKey(uuid)) {
             return backpacks.get(uuid);
         }
+
         Backpack backpack = new Backpack(uuid, new BackpackContents());
         backpacks.put(uuid, backpack);
         saveBackpack(backpack);
@@ -72,6 +73,7 @@ public class BackpackManager {
             saveBackpack(existing);
             return existing;
         }
+
         Backpack backpack = new Backpack(uuid, contents);
         backpacks.put(uuid, backpack);
         saveBackpack(backpack);
