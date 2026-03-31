@@ -6,6 +6,7 @@ import io.github.lijinhong11.mdatabase.enums.DatabaseType;
 import io.github.lijinhong11.mdatabase.impl.DatabaseConnections;
 import io.github.lijinhong11.mittelbackpack.managers.BackpackManager;
 import io.github.lijinhong11.mittelbackpack.managers.ItemManager;
+import io.github.lijinhong11.mittelbackpack.listeners.BackpackListener;
 import io.github.lijinhong11.mittellib.MittelLib;
 import io.github.lijinhong11.mittellib.message.LanguageManager;
 import org.bukkit.configuration.ConfigurationSection;
@@ -27,11 +28,14 @@ public class MittelBackPack extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
         DatabaseConnection databaseConnection = readDatabase();
 
         languageManager = MittelLib.getInstance().getLanguageManager(this);
         backpackManager = new BackpackManager(databaseConnection);
         itemManager = new ItemManager();
+
+        getServer().getPluginManager().registerEvents(new BackpackListener(), this);
 
         getLogger().info("MittelBackPack v" + getDescription().getVersion() + " is enabled!");
     }

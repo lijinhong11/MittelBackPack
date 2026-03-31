@@ -1,0 +1,10 @@
+database:
+  # Types：SQLITE, MYSQL, MARIADB, POSTGRESQL
+  type: SQLITE
+  # Not needed if the type is SQLITE
+  host: localhost
+  port: 3306
+  database: mittel_backpack
+  username: root
+  password: ''
+

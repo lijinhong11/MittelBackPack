@@ -1,0 +1,22 @@
+# Backpack item definitions.
+# Each top-level key is the backpack item id.
+
+small_pack:
+  # Whether this backpack item must be renamed before use.
+  requireRenaming: false
+  item:
+    material: LEATHER
+    amount: 1
+    name: "&eSmall Backpack"
+    lore:
+      - "&7A simple portable backpack."
+      - "&8Right click to open."
+
+traveler_pack:
+  requireRenaming: false
+  item:
+    material: LEATHER
+    amount: 1
+    name: "&6Traveler Backpack"
+    lore:
+      - "&7Stores your items safely."
